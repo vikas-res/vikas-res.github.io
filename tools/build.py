@@ -10,13 +10,13 @@ def block(x1,x2,h,front,top,side,b=0,d1=.12,d2=.88):
       +poly([P(x2,d1,b),P(x2,d2,b),P(x2,d2,h+b),P(x2,d1,h+b)],side))
 def slab(y1,y2,f,s): return f'<rect x="40" y="{y1}" width="460" height="{y2-y1}" fill="{f}"/>'+poly([f"500,{y1}",f"580,{y1-50}",f"580,{y2-50}",f"500,{y2}"],s)
 def film(c,f,t,s,l): return f'<g class="state {c}">'+block(188,352,14,f,t,s)+f'<text x="{(188+352)/2+40}" y="{250-25-14+7}" text-anchor="middle" fill="#17150d">{l}</text></g>'
-h2=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x}" cy="{y}" r="11" fill="#fff"/><circle cx="{x+16}" cy="{y+4}" r="11" fill="#fff"/></g>'
-co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x+19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x}" cy="{y}" r="13" fill="#9aa6bd"/></g>'
-ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#ffe27a"/></g>'
+h2=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x}" cy="{y}" r="11" fill="#fff" stroke="#007c89" stroke-width="2.5"/><circle cx="{x+16}" cy="{y+4}" r="11" fill="#fff" stroke="#007c89" stroke-width="2.5"/></g>'
+co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x+19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x}" cy="{y}" r="13" fill="#33474d"/></g>'
+ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#d43f0a" stroke-width="5" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#d43f0a"/></g>'
 svg=f'''<svg viewBox="20 28 580 440" role="img" aria-label="Cutaway drawing of a gallium nitride transistor: source and drain contacts, a sensing layer between them, and an electron channel under the aluminium gallium nitride barrier">
-<ellipse cx="315" cy="452" rx="280" ry="14" fill="#061230" opacity=".55"/>
-{slab(384,446,"#8d8a80","#6b685f")}{slab(290,384,"#2468d8","#174a9f")}{slab(250,290,"#8cc4ff","#5c9be0")}
-{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#c9e4ff")}
+<ellipse cx="315" cy="452" rx="280" ry="14" fill="#9fd6d6" opacity=".55"/>
+{slab(384,446,"#8d8a80","#6b685f")}{slab(290,384,"#007c89","#005a64")}{slab(250,290,"#6fd3d3","#43b3b5")}
+{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#b4ecec")}
 <path d="M44 294H500L580 244" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round" class="flow"/>
 <g fill="#17150d"><text x="58" y="277">AlGaN barrier</text></g><g fill="#fff"><text x="58" y="332">Electron channel</text><text x="58" y="367">Gallium nitride</text><text x="58" y="422">Substrate</text></g>
 {block(58,152,36,"#c98a12","#f1b93a","#9c6806")}{film("h2","#a9adb5","#e3e6ea","#7f848d","Palladium")}{film("co2","#7cc3bd","#c4ece8","#57a09a","Boron nitride")}{film("ray","#e58fae","#f9cbdb","#c66c8d","BST film")}{block(388,482,36,"#c98a12","#f1b93a","#9c6806")}
@@ -40,7 +40,8 @@ sub=lambda t:e(t).replace("C3N4","C<sub>3</sub>N<sub>4</sub>").replace("Ti3C2Tx"
 plist="\n".join(f'<li data-k="{k}"><time>{y}</time><div><a href="{e(u or G(t))}">{sub(t)}</a><p>{e(a).replace("V. Pandey","<b>V. Pandey</b>")}</p><p>{e(j).replace("-","&ndash;") if "pp." in j or ")," in j else e(j)}</p></div></li>' for y,k,t,a,j,u in pubs)
 rows=lambda L:'<ul class="rows">'+"".join(f'<li><span>{a}</span><div>{b}{f"<p>{c}</p>" if c else ""}</div></li>' for a,b,c in L)+'</ul>'
 stat=lambda L:'<dl class="stats">'+"".join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a,b in L)+'</dl>'
-social='<a href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0001-5087-6287">ORCID</a><a href="https://www.scopus.com/authid/detail.uri?authorId=59675475600">Scopus</a><a href="https://www.researchgate.net/profile/Vikas-Pandey-21">ResearchGate</a><a href="https://www.linkedin.com/in/vikaspnd">LinkedIn</a><a href="https://www.youtube.com/@vikasp">YouTube</a>'
+social='<a class="scholar" href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar</a><a class="linkedin" href="https://www.linkedin.com/in/vikaspnd">LinkedIn</a><a class="youtube" href="https://www.youtube.com/@vikasp">YouTube</a>'
+ids='<div class="links ids"><a href="https://orcid.org/0000-0001-5087-6287">ORCID</a><a href="https://www.scopus.com/authid/detail.uri?authorId=59675475600">Scopus</a><a href="https://www.researchgate.net/profile/Vikas-Pandey-21">ResearchGate</a></div>'
 
 SCHOLAR={"read":"26 December 2026","citations":132,"h":6,"i10":5,
  "years":[(2021,1),(2022,2),(2023,10),(2024,18),(2025,31),("2026",68)]}
@@ -65,8 +66,8 @@ def newslist(L):
     return '<ol class="news">'+"".join(f'<li><time>{d}</time><span class="kind">{k}</span><div><h3>{f"""<a href="{u}">{h}</a>""" if u else h}</h3><p>{sub(t)}</p></div></li>' for d,k,h,t,u in L)+'</ol>'
 top=max(v for _,v in SCHOLAR["years"])
 chart='<ul class="years">'+"".join(f'<li><b>{v}</b><i style="height:{v/top*180:.0f}px"></i><span>{y}</span></li>' for y,v in SCHOLAR["years"])+'</ul>'
-scholar=f'''<section class="band" id="citations"><div class="wrap"><h2>Citations are growing each year</h2><div class="work cite"><div>{stat([(SCHOLAR["citations"],"citations"),(SCHOLAR["h"],"h-index"),(SCHOLAR["i10"],"i10-index")])}
-<p class="intro">Figures from my <a href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar profile</a>, read on {SCHOLAR["read"]}.</p></div>
+scholar=f'''<section class="band" id="citations"><div class="wrap"><h2>Research Metrics</h2><div class="work cite"><div>{stat([(SCHOLAR["citations"],"citations"),(SCHOLAR["h"],"h-index"),(SCHOLAR["i10"],"i10-index")])}
+<p class="intro">Figures from my <a href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar profile</a>, read on {SCHOLAR["read"]}.</p>{ids}</div>
 <figure class="bars"><h3>Citations per year</h3>{chart}<p class="src">2026 counts citations up to {SCHOLAR["read"]}.</p></figure></div></div></section>'''
 NAV=[("research","Research"),("publications","Publications"),("updates","Updates"),("teaching","Teaching"),("experience","Experience")]
 def page(name,title,desc,main):
@@ -76,17 +77,17 @@ def page(name,title,desc,main):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312357f'/%3E%3Cpath d='M4 18h24v9H4z' fill='%237cc7ff'/%3E%3Cpath d='M5 11h7v7H5zM20 11h7v7h-7z' fill='%23f1b93a'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top room"><div class="wrap"><b><a href="index.html">Vikas Pandey</a></b><nav aria-label="Pages">{nav}<a href="#contact">Contact</a></nav></div></header>
+<header class="top bar"><div class="wrap"><b><a href="index.html">Vikas Pandey</a></b><nav aria-label="Pages">{nav}<a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 {main}
 </main>
-<footer class="end room" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I am glad to hear about collaborations in sensing, nanofabrication and machine learning for devices.</p>
-<div><a class="mail" href="mailto:pandey.21@iitj.ac.in">pandey.21@iitj.ac.in</a></div><div><a class="mail" href="mailto:vikaspandey.res@gmail.com">vikaspandey.res@gmail.com</a></div><div class="links">{social}</div></div></footer>
+<footer class="end bar" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I am glad to hear about collaborations in sensing, nanofabrication and machine learning for devices.</p>
+<div class="mails"><div><a class="mail" href="mailto:pandey.21@iitj.ac.in">pandey.21@iitj.ac.in</a></div><div><a class="mail" href="mailto:vikaspandey.res@gmail.com">vikaspandey.res@gmail.com</a></div></div><div class="links">{social}</div></div></footer>
 <script src="script.js"></script></body></html>
 '''
     (ROOT/f"{name}.html").write_text(out)
@@ -99,7 +100,7 @@ talks=[("June 2026","IoT-Integrated 2D-Material Functionalized AlGaN/GaN HEMT fo
 ("December 2022","Hexagonal Boron Nitride AlGaN/GaN HEMT-based Carbon Dioxide Sensor","IUMRS-ICA, Jodhpur. ACS Engineering Best Poster Award."),
 ("December 2021","Graphitic Carbon Nitride functionalized AlGaN/GaN HEMT based Hydrogen Sensor","Indian Materials Conclave, MRSI, IIT Madras. Oral."),
 ("December 2021","Enhanced sensing performance of MoS<sub>2</sub> functionalized AlGaN/GaN HEMT for NO<sub>2</sub> gas sensing","IWPSD, IIT Delhi. Oral.")]
-page("index","Vikas Pandey, PhD","Vikas Pandey builds gallium nitride (AlGaN/GaN HEMT) sensors for gases and radiation, with IoT readout and machine learning.",f'''<div class="hero room"><div class="wrap"><div>
+page("index","Vikas Pandey, PhD","Vikas Pandey builds gallium nitride (AlGaN/GaN HEMT) sensors for gases and radiation, with IoT readout and machine learning.",f'''<div class="hero"><div class="wrap"><div>
 <h1>Vikas Pandey</h1>
 <p class="lede">I build gallium nitride transistors that detect gases and radiation, and the connected electronics that turn their signals into live readings.</p>
 <p class="now">Project Scientist II at BioCyTiH Foundation, BITS Pilani, Goa Campus. PhD from IIT Jodhpur as a Prime Minister Research Fellow.</p>
@@ -108,7 +109,7 @@ page("index","Vikas Pandey, PhD","Vikas Pandey builds gallium nitride (AlGaN/GaN
 <section class="band"><div class="wrap"><h2>Recent updates</h2><div class="gap">{newslist(news[:4])}</div><p class="more"><a href="updates.html">All updates</a></p></div></section>
 <section class="band"><div class="wrap"><h2>What I work on</h2><div class="trio three"><div><h3><a href="research.html">Gas and radiation sensors</a></h3><p>Transistors that detect hydrogen, carbon dioxide and gamma rays, each tuned by the layer on its surface.</p></div><div><h3><a href="publications.html">Papers and patents</a></h3><p>Eight journal articles, three conference papers and two Indian patent applications.</p></div><div><h3><a href="teaching.html">Teaching</a></h3><p>NPTEL sessions on microsensors, fabrication and Python, and a full semester course in Bihar.</p></div></div><p class="aside">Outside the lab I enjoy poetry and working through ideas with students.</p></div></section>''')
 
-page("research","Research | Vikas Pandey","AlGaN/GaN HEMT sensors for hydrogen, carbon dioxide and gamma radiation, with published results and citation metrics.",f'''<div class="hero room"><div class="wrap"><div>
+page("research","Research | Vikas Pandey","AlGaN/GaN HEMT sensors for hydrogen, carbon dioxide and gamma radiation, with published results and citation metrics.",f'''<div class="hero"><div class="wrap"><div>
 <h1 class="ph">One transistor, many targets</h1>
 <p class="lede">Current in an AlGaN/GaN transistor flows in a thin sheet of electrons just below the surface, so anything that lands on top changes it.</p>
 <p class="now">I choose the surface layer to decide what the device responds to, fabricate it in the cleanroom, and connect it to a readout that works outside the lab.</p>
@@ -124,7 +125,7 @@ page("research","Research | Vikas Pandey","AlGaN/GaN HEMT sensors for hydrogen, 
 <div><h3>Machine learning for ppb-level hydrogen</h3><p>I did the machine learning analytics for ZnS/In<sub>2</sub>O<sub>3</sub> heterojunction sensors that detect hydrogen at parts-per-billion levels at room temperature.</p><p class="src"><a href="https://doi.org/10.1021/acssensors.6c03864">ACS Sensors, 2026</a></p></div>
 <div><h3>Connected ammonia sensing</h3><p>I did the IoT integration for ammonia sensors made from reduced graphene oxide and MXene, so they can be monitored in real time.</p><p class="src"><a href="https://doi.org/10.1039/D6NR01875K">Nanoscale, 2026</a></p></div></div></div></section>
 {scholar}
-<section class="band room"><div class="wrap"><h2>Where I am taking this</h2><div class="cols"><p class="big">Room-temperature, low-power sensors that leave the lab and work in the field, for environmental, industrial and biomedical use.</p>
+<section class="band warm"><div class="wrap"><h2>Where I am taking this</h2><div class="cols"><p class="big">Room-temperature, low-power sensors that leave the lab and work in the field, for environmental, industrial and biomedical use.</p>
 {rows([("Devices","Gas, light and radiation sensing on transistors functionalized with 2D and dielectric nanomaterials",""),("Data","Machine learning on sensor signals for predictive monitoring and anomaly detection",""),("Systems","Connected sensors built for real-world deployment","")])}</div></div></section>
 
 ''')
