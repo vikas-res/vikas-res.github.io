@@ -25,7 +25,7 @@ svg=f'''<svg viewBox="20 28 580 440" role="img" aria-label="Cutaway drawing of a
 <g fill="#17150d"><text x="58" y="277">AlGaN barrier</text></g><g fill="#fff"><text x="490" y="326" text-anchor="end">Electron channel</text><text x="58" y="360">Gallium nitride</text><text x="58" y="422">Substrate</text></g>
 {block(58,152,36,"#e08a00","#ffbe2e","#b56a00")}{film("h2","#b9bfcc","#f4f6fa","#8b93a5","Palladium")}{film("co2","#0fae7c","#3fe0a8","#0b8760","Boron nitride")}{film("ray","#e02a83","#ff7dba","#ad1762","BST film")}{block(388,482,36,"#e08a00","#ffbe2e","#b56a00")}
 <g fill="#17150d" text-anchor="middle"><text x="145" y="196">Source</text><text x="475" y="196">Drain</text></g>
-<g class="state h2">{h2(240,96,"")}{h2(306,78,"b")}{h2(366,104,"c")}</g><g class="state co2">{co(240,96,"")}{co(310,76,"b")}{co(376,104,"c")}</g><g class="state ray">{ray(244,96,"")}{ray(310,84,"b")}{ray(374,100,"c")}</g>
+<g class="state h2">{h2(240,96,"")}{h2(306,78,"b")}{h2(366,104,"c")}<text x="420" y="104" fill="#10252b">H<tspan dy="6" font-size=".7em">2</tspan><tspan dy="-6"> gas</tspan></text></g><g class="state co2">{co(240,96,"")}{co(310,76,"b")}{co(376,104,"c")}<text x="420" y="104" fill="#10252b">CO<tspan dy="6" font-size=".7em">2</tspan><tspan dy="-6"> gas</tspan></text></g><g class="state ray">{ray(244,96,"")}{ray(310,84,"b")}{ray(374,100,"c")}<text x="420" y="104" fill="#10252b">Gamma rays</text></g>
 </svg>'''
 def only(k,label):
     """The device drawing with one target only, for the home page."""

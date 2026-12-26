@@ -124,7 +124,7 @@ figcaption{color:var(--soft);font-size:15px;line-height:1.4;margin-top:8px}
 @media(max-width:620px){.photos{gap:14px}.photos.three{grid-template-columns:1fr}.shots figure{flex:1 1 130px}.shots img{width:100%;height:auto;max-height:340px}}
 .trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,20px);margin-top:28px}
 .trio3 figure>div{border-radius:6px;padding:clamp(4px,1.2vw,14px) clamp(2px,.9vw,10px) clamp(4px,.9vw,10px)}
-.trio3 [data-s=h2]>div{background:#ffd53d}.trio3 [data-s=co2]>div{background:#ff9d7a}.trio3 [data-s=ray]>div{background:#5fe3d0}
+.trio3 [data-s=h2]>div{background:rgb(255 213 61/.7)}.trio3 [data-s=co2]>div{background:rgb(255 157 122/.7)}.trio3 [data-s=ray]>div{background:rgb(95 227 208/.7)}
 .trio3 svg text{font-size:24px}
 .trio3 figcaption{font-size:16px;margin-top:12px}.trio3 figcaption b{display:block;color:var(--ink);font-size:20px}
 @media(max-width:930px){.trio3 svg text[x="58"],.trio3 svg text[x="490"]{font-size:28px}.trio3 figcaption{font-size:14px;line-height:1.4}.trio3 figcaption b{font-size:16px}}
