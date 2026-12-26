@@ -64,7 +64,7 @@ news=[
 ("July 2023","Paper","Published in Journal of Micromechanics and Microengineering","Room Temperature Operated Flexible La-ZnO/MWCNTs Sensor for ppb Level Carbon Monoxide Detection. I did the gas sensing measurements.","https://doi.org/10.1088/1361-6439/ace4d5"),
 ("December 2022","Award","ACS Engineering Best Poster Award","For a boron nitride carbon dioxide sensor at IUMRS-ICA, Jodhpur.",""),
 ("August 2022","Paper","Published in Journal of Materials Chemistry C","Recent Progress on Group III Nitride Nanostructure-Based Gas Sensors, a review. I contributed to the original draft and graphics.","https://doi.org/10.1039/D2TC02103J"),
-("January 2022","Award","Selected for the Prime Minister Research Fellowship","Doctoral fellowship from the Ministry of Education, Government of India.",""),
+("April 2022","Award","Selected for the Prime Minister Research Fellowship","Lateral entry, effective from January 2022. Doctoral fellowship from the Ministry of Education, Government of India.",""),
 ("March 2021","PhD","Joined IIT Jodhpur for my PhD","Supervised by Prof. Mahesh Kumar and Prof. Ankur Gupta.",""),
 ]
 def pic(name,alt,cap=""):
