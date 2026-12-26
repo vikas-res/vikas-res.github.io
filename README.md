@@ -1,6 +1,6 @@
 # Portfolio site
 
-Live at https://vikas-res.github.io/profile/. GitHub Pages serves the HTML files in this folder.
+Live at https://vikas-res.github.io/. GitHub Pages serves the HTML files in this folder.
 
 - `tools/build.py`: all text, publications, updates and Google Scholar figures. Edit it, then run `python3 tools/build.py` to rebuild every page.
 - `style.css`: colours and layout
