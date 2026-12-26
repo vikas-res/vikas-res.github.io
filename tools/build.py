@@ -117,7 +117,7 @@ def page(name,title,desc,main):
 <main id="main">
 {main}
 </main>
-<footer class="end bar" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I am glad to hear about collaborations in sensing, nanofabrication and machine learning for devices.</p>
+<footer class="end bar" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I am open for collaboration in sensing, nanofabrication and machine learning for devices.</p>
 <div class="mails"><div><a class="mail" href="mailto:pandey.21@iitj.ac.in">pandey.21@iitj.ac.in</a></div><div><a class="mail" href="mailto:vikaspandey.res@gmail.com">vikaspandey.res@gmail.com</a></div></div><div class="links">{social}</div></div></footer>
 <script src="script.js?v={ver("script.js")}"></script></body></html>
 '''
