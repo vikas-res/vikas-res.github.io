@@ -7,7 +7,7 @@
   };
   const device = document.querySelector('.device');
   const say = document.getElementById('say');
-  const picks = [...device.querySelectorAll('button')];
+  const picks = device ? [...device.querySelectorAll('button')] : [];
   picks.forEach(b => b.addEventListener('click', () => {
     device.dataset.s = b.dataset.s;
     say.textContent = notes[b.dataset.s];

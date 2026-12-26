@@ -1,7 +1,10 @@
 # Portfolio site
 
-Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves it as is.
+Live at https://vikas-res.github.io/profile/. GitHub Pages serves the HTML files in this folder.
 
-- `index.html`: all text, publications and links
+- `tools/build.py`: all text, publications, updates and Google Scholar figures. Edit it, then run `python3 tools/build.py` to rebuild every page.
 - `style.css`: colours and layout
 - `script.js`: device drawing buttons and publication filter
+- `photo.jpg`: portrait on the home page
+
+To add an update, put a line at the top of the `news` list. To refresh the citation graph, change `SCHOLAR`, including its `read` date.
