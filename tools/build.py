@@ -58,9 +58,14 @@ news=[
 ("November 2025","Paper","Published in Sensors and Actuators B: Chemical","Real-Time Hydrogen Monitoring via Pd/g-C3N4 Functionalized HEMT Sensor with IoT Connectivity and Machine Learning Forecasting.","https://doi.org/10.1016/j.snb.2025.139217"),
 ("March 2025","Patent","Indian patent application filed","A Radiation Dosimeter Based on AlGaN/GaN High Electron Mobility Transistor (HEMT) Structure.",""),
 ("December 2024","Talk","MRS Fall Meeting, Boston","Poster on boron nitride functionalized transistors for carbon dioxide sensing.","https://mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4180088"),
+("November 2024","Paper","Published in IEEE Sensors Journal","Ultrasensitive Detection of Hg2+ Ions with CVD-Grown MoS2 Functionalized MgZnO/CdZnO HEMT. I did the device fabrication and electrical characterization.","https://doi.org/10.1109/JSEN.2024.3504842"),
 ("October 2024","Talk","IEEE Sensors Conference, Kobe","IoT-Enabled hBN/AlGaN/GaN HEMT for Carbon Dioxide Monitoring.","https://doi.org/10.1109/SENSORS60989.2024.10784655"),
 ("October 2024","Paper","Published in IEEE Sensors Journal","Pd/AlGaN/GaN HEMT-Based Room Temperature Hydrogen Gas Sensor.","https://doi.org/10.1109/JSEN.2024.3487877"),
+("July 2023","Paper","Published in Journal of Micromechanics and Microengineering","Room Temperature Operated Flexible La-ZnO/MWCNTs Sensor for ppb Level Carbon Monoxide Detection. I did the gas sensing measurements.","https://doi.org/10.1088/1361-6439/ace4d5"),
 ("December 2022","Award","ACS Engineering Best Poster Award","For a boron nitride carbon dioxide sensor at IUMRS-ICA, Jodhpur.",""),
+("August 2022","Paper","Published in Journal of Materials Chemistry C","Recent Progress on Group III Nitride Nanostructure-Based Gas Sensors, a review. I contributed to the original draft and graphics.","https://doi.org/10.1039/D2TC02103J"),
+("January 2022","Award","Selected for the Prime Minister Research Fellowship","Doctoral fellowship from the Ministry of Education, Government of India.",""),
+("March 2021","PhD","Joined IIT Jodhpur for my PhD","Supervised by Prof. Mahesh Kumar and Prof. Ankur Gupta.",""),
 ]
 def pic(name,alt,cap=""):
     from PIL import Image
