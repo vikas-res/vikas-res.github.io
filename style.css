@@ -122,9 +122,10 @@ figcaption{color:var(--soft);font-size:15px;line-height:1.4;margin-top:8px}
 .shots{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.shots img{display:block;height:230px;width:auto;max-width:100%;object-fit:cover;border-radius:4px}
 @media(min-width:900px){.photos.four{grid-template-columns:repeat(4,1fr)}.photos.three{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.photos{gap:14px}.photos.three{grid-template-columns:1fr}.shots figure{flex:1 1 130px}.shots img{width:100%;height:auto;max-height:340px}}
-.trio3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,1fr);gap:20px;margin-top:28px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
-.trio3 figure{scroll-snap-align:start}
-.trio3 figure>div{border-radius:6px;padding:14px 10px 10px}
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,20px);margin-top:28px}
+.trio3 figure>div{border-radius:6px;padding:clamp(4px,1.2vw,14px) clamp(2px,.9vw,10px) clamp(4px,.9vw,10px)}
 .trio3 [data-s=h2]>div{background:#ffd53d}.trio3 [data-s=co2]>div{background:#ff9d7a}.trio3 [data-s=ray]>div{background:#5fe3d0}
 .trio3 svg text{font-size:24px}
 .trio3 figcaption{font-size:16px;margin-top:12px}.trio3 figcaption b{display:block;color:var(--ink);font-size:20px}
+@media(max-width:930px){.trio3 svg text[x="58"],.trio3 svg text[x="490"]{font-size:28px}.trio3 figcaption{font-size:14px;line-height:1.4}.trio3 figcaption b{font-size:16px}}
+@media(max-width:600px){.trio3 svg text{display:none}.trio3 figcaption{font-size:13px}.trio3 figcaption b{font-size:14px;line-height:1.25;margin-bottom:4px}}

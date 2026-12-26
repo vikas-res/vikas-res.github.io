@@ -1,6 +1,10 @@
 """Builds every page of the site. Edit the text here, then run: python3 tools/build.py"""
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
+from hashlib import md5
+def ver(f):
+    """Changes whenever the file does, so browsers never pair a new page with an old stylesheet."""
+    return md5((ROOT/f).read_bytes()).hexdigest()[:8]
 from urllib.parse import quote
 from html import escape as e
 def P(x,d,h=0): return f"{x+80*d:.0f},{250-50*d-h:.0f}"
@@ -107,7 +111,7 @@ def page(name,title,desc,main):
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v={ver("style.css")}"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top bar"><div class="wrap"><b><a href="index.html">Vikas Pandey</a></b><nav aria-label="Pages">{nav}<a href="#contact">Contact</a></nav></div></header>
 <main id="main">
@@ -115,7 +119,7 @@ def page(name,title,desc,main):
 </main>
 <footer class="end bar" id="contact"><div class="wrap"><h2>Get in touch</h2><p>I am glad to hear about collaborations in sensing, nanofabrication and machine learning for devices.</p>
 <div class="mails"><div><a class="mail" href="mailto:pandey.21@iitj.ac.in">pandey.21@iitj.ac.in</a></div><div><a class="mail" href="mailto:vikaspandey.res@gmail.com">vikaspandey.res@gmail.com</a></div></div><div class="links">{social}</div></div></footer>
-<script src="script.js"></script></body></html>
+<script src="script.js?v={ver("script.js")}"></script></body></html>
 '''
     (ROOT/f"{name}.html").write_text(out)
 def plain(h,intro,body): return f'<section class="band"><div class="wrap"><h1 class="ph">{h}</h1>{f"""<p class="intro">{intro}</p>""" if intro else ""}{body}</div></section>'
@@ -133,7 +137,7 @@ page("index","Vikas Pandey, PhD","Vikas Pandey builds gallium nitride (AlGaN/GaN
 <p class="now">Project Scientist II at BioCyTiH Foundation, BITS Pilani, Goa Campus. PhD from IIT Jodhpur as a Prime Minister Research Fellow.</p>
 <div class="links"><a href="research.html">See my research</a><a href="#contact">Get in touch</a></div>
 </div><img class="me" src="photo.jpg" width="762" height="762" alt="Portrait of Vikas Pandey"></div></div>
-<section class="band"><div class="wrap"><h2>One transistor, three targets</h2><div class="trio3" tabindex="0" role="group" aria-label="Three sensor animations">{"".join(f'<figure class="device" data-s="{k}"><div>{only(k,a)}</div><figcaption><b>{t}</b>{c}</figcaption></figure>' for k,a,t,c in sensors)}</div><p class="more"><a href="research.html">How these sensors work</a></p></div></section>
+<section class="band"><div class="wrap"><h2>One transistor, three targets</h2><div class="trio3">{"".join(f'<figure class="device" data-s="{k}"><div>{only(k,a)}</div><figcaption><b>{t}</b>{c}</figcaption></figure>' for k,a,t,c in sensors)}</div><p class="more"><a href="research.html">How these sensors work</a></p></div></section>
 <section class="band"><div class="wrap"><h2>Recent updates</h2><div class="gap">{newslist(news[:4])}</div><p class="more"><a href="updates.html">All updates</a></p></div></section>
 <section class="band"><div class="wrap"><h2>What I work on</h2><div class="trio three"><div><h3><a href="research.html">Gas and radiation sensors</a></h3><p>Transistors that detect hydrogen, carbon dioxide and gamma rays, each tuned by the layer on its surface.</p></div><div><h3><a href="publications.html">Papers and patents</a></h3><p>Eight journal articles, three conference papers and two Indian patent applications.</p></div><div><h3><a href="teaching.html">Teaching</a></h3><p>NPTEL sessions on microsensors, fabrication and Python, and a full semester course in Bihar.</p></div></div><p class="aside">Outside the lab I enjoy poetry and working through ideas with students.</p></div></section>''')
 
