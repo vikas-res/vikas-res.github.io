@@ -9,3 +9,5 @@ Live at https://vikas-res.github.io/profile/. GitHub Pages serves the HTML files
 - `photo.jpg`: portrait on the home page
 
 To add an update, put a line at the top of the `news` list. To refresh the citation graph, change `SCHOLAR`, including its `read` date.
+
+Photos are in `photos/`. The `shots` list in `tools/build.py` links them to updates by headline. Building needs Pillow (`pip install pillow`).
