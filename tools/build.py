@@ -10,19 +10,29 @@ def block(x1,x2,h,front,top,side,b=0,d1=.12,d2=.88):
       +poly([P(x2,d1,b),P(x2,d2,b),P(x2,d2,h+b),P(x2,d1,h+b)],side))
 def slab(y1,y2,f,s): return f'<rect x="40" y="{y1}" width="460" height="{y2-y1}" fill="{f}"/>'+poly([f"500,{y1}",f"580,{y1-50}",f"580,{y2-50}",f"500,{y2}"],s)
 def film(c,f,t,s,l): return f'<g class="state {c}">'+block(188,352,14,f,t,s)+f'<text x="{(188+352)/2+40}" y="{250-25-14+7}" text-anchor="middle" fill="#17150d">{l}</text></g>'
-h2=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x}" cy="{y}" r="11" fill="#fff" stroke="#007c89" stroke-width="2.5"/><circle cx="{x+16}" cy="{y+4}" r="11" fill="#fff" stroke="#007c89" stroke-width="2.5"/></g>'
-co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x+19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x}" cy="{y}" r="13" fill="#33474d"/></g>'
-ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#d43f0a" stroke-width="5" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#d43f0a"/></g>'
+h2=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x}" cy="{y}" r="11" fill="#fff" stroke="#1535a8" stroke-width="3"/><circle cx="{x+16}" cy="{y+4}" r="11" fill="#fff" stroke="#1535a8" stroke-width="3"/></g>'
+co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#f0280f"/><circle cx="{x+19}" cy="{y}" r="11" fill="#f0280f"/><circle cx="{x}" cy="{y}" r="13" fill="#33474d"/></g>'
+ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#6a1fe0" stroke-width="6" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#6a1fe0"/></g>'
 svg=f'''<svg viewBox="20 28 580 440" role="img" aria-label="Cutaway drawing of a gallium nitride transistor: source and drain contacts, a sensing layer between them, and an electron channel under the aluminium gallium nitride barrier">
-<ellipse cx="315" cy="452" rx="280" ry="14" fill="#9fd6d6" opacity=".55"/>
-{slab(384,446,"#8d8a80","#6b685f")}{slab(290,384,"#007c89","#005a64")}{slab(250,290,"#6fd3d3","#43b3b5")}
-{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#b4ecec")}
+<ellipse cx="315" cy="452" rx="280" ry="14" fill="#10252b" opacity=".16"/>
+{slab(384,446,"#6b6f86","#4c5068")}{slab(290,384,"#2450e8","#1535a8")}{slab(250,290,"#6fc0ff","#3d95ea")}
+{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#bfe2ff")}
 <path d="M44 294H500L580 244" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round" class="flow"/>
-<g fill="#17150d"><text x="58" y="277">AlGaN barrier</text></g><g fill="#fff"><text x="58" y="332">Electron channel</text><text x="58" y="367">Gallium nitride</text><text x="58" y="422">Substrate</text></g>
-{block(58,152,36,"#c98a12","#f1b93a","#9c6806")}{film("h2","#a9adb5","#e3e6ea","#7f848d","Palladium")}{film("co2","#7cc3bd","#c4ece8","#57a09a","Boron nitride")}{film("ray","#e58fae","#f9cbdb","#c66c8d","BST film")}{block(388,482,36,"#c98a12","#f1b93a","#9c6806")}
+<g fill="#17150d"><text x="58" y="277">AlGaN barrier</text></g><g fill="#fff"><text x="490" y="326" text-anchor="end">Electron channel</text><text x="58" y="360">Gallium nitride</text><text x="58" y="422">Substrate</text></g>
+{block(58,152,36,"#e08a00","#ffbe2e","#b56a00")}{film("h2","#b9bfcc","#f4f6fa","#8b93a5","Palladium")}{film("co2","#0fae7c","#3fe0a8","#0b8760","Boron nitride")}{film("ray","#e02a83","#ff7dba","#ad1762","BST film")}{block(388,482,36,"#e08a00","#ffbe2e","#b56a00")}
 <g fill="#17150d" text-anchor="middle"><text x="145" y="196">Source</text><text x="475" y="196">Drain</text></g>
 <g class="state h2">{h2(240,96,"")}{h2(306,78,"b")}{h2(366,104,"c")}</g><g class="state co2">{co(240,96,"")}{co(310,76,"b")}{co(376,104,"c")}</g><g class="state ray">{ray(244,96,"")}{ray(310,84,"b")}{ray(374,100,"c")}</g>
 </svg>'''
+def only(k,label):
+    """The device drawing with one target only, for the home page."""
+    import re
+    out=svg
+    for o in ("h2","co2","ray"):
+        if o!=k: out=re.sub(rf'<g class="state {o}">.*?</g>(?=<g class="state|<polygon|\n)','',out,flags=re.S)
+    return re.sub('aria-label="[^"]*"',f'aria-label="{label}"',out,count=1)
+sensors=[("h2","Transistor with a palladium layer and hydrogen molecules landing on it","Hydrogen","A palladium layer detects down to 0.5 ppm at room temperature."),
+("co2","Transistor with a boron nitride layer and carbon dioxide molecules landing on it","Carbon dioxide","A boron nitride layer gives a 56% response at 100 ppm."),
+("ray","Transistor with a barium strontium titanate film and gamma rays striking it","Gamma rays","A barium strontium titanate (BST) film traps charge under radiation.")]
 G=lambda t:"https://scholar.google.com/scholar?q="+quote('"'+t+'"')
 pubs=[
 (2026,"journal","Machine Learning-Enabled ZnS/In2O3 Heterojunction Sensors for ppb-Level Room-Temperature Hydrogen Detection","S. Barala, V. Pandey, A. Kumar, A. Kumar, M. Kwoka-Czornik, A. Gupta, M. Kumar","ACS Sensors, 11(11), 11343-11355","https://doi.org/10.1021/acssensors.6c03864"),
@@ -123,6 +133,7 @@ page("index","Vikas Pandey, PhD","Vikas Pandey builds gallium nitride (AlGaN/GaN
 <p class="now">Project Scientist II at BioCyTiH Foundation, BITS Pilani, Goa Campus. PhD from IIT Jodhpur as a Prime Minister Research Fellow.</p>
 <div class="links"><a href="research.html">See my research</a><a href="#contact">Get in touch</a></div>
 </div><img class="me" src="photo.jpg" width="762" height="762" alt="Portrait of Vikas Pandey"></div></div>
+<section class="band"><div class="wrap"><h2>One transistor, three targets</h2><div class="trio3" tabindex="0" role="group" aria-label="Three sensor animations">{"".join(f'<figure class="device" data-s="{k}"><div>{only(k,a)}</div><figcaption><b>{t}</b>{c}</figcaption></figure>' for k,a,t,c in sensors)}</div><p class="more"><a href="research.html">How these sensors work</a></p></div></section>
 <section class="band"><div class="wrap"><h2>Recent updates</h2><div class="gap">{newslist(news[:4])}</div><p class="more"><a href="updates.html">All updates</a></p></div></section>
 <section class="band"><div class="wrap"><h2>What I work on</h2><div class="trio three"><div><h3><a href="research.html">Gas and radiation sensors</a></h3><p>Transistors that detect hydrogen, carbon dioxide and gamma rays, each tuned by the layer on its surface.</p></div><div><h3><a href="publications.html">Papers and patents</a></h3><p>Eight journal articles, three conference papers and two Indian patent applications.</p></div><div><h3><a href="teaching.html">Teaching</a></h3><p>NPTEL sessions on microsensors, fabrication and Python, and a full semester course in Bihar.</p></div></div><p class="aside">Outside the lab I enjoy poetry and working through ideas with students.</p></div></section>''')
 
