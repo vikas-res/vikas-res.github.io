@@ -11,12 +11,12 @@ def block(x1,x2,h,front,top,side,b=0,d1=.12,d2=.88):
 def slab(y1,y2,f,s): return f'<rect x="40" y="{y1}" width="460" height="{y2-y1}" fill="{f}"/>'+poly([f"500,{y1}",f"580,{y1-50}",f"580,{y2-50}",f"500,{y2}"],s)
 def film(c,f,t,s,l): return f'<g class="state {c}">'+block(188,352,14,f,t,s)+f'<text x="{(188+352)/2+40}" y="{250-25-14+7}" text-anchor="middle" fill="#17150d">{l}</text></g>'
 h2=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x}" cy="{y}" r="11" fill="#fff"/><circle cx="{x+16}" cy="{y+4}" r="11" fill="#fff"/></g>'
-co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x+19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x}" cy="{y}" r="13" fill="#17150d"/></g>'
-ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#4a22d4" stroke-width="5" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#4a22d4"/></g>'
+co=lambda x,y,c:f'<g class="fall {c}"><circle cx="{x-19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x+19}" cy="{y}" r="11" fill="#d8361e"/><circle cx="{x}" cy="{y}" r="13" fill="#9aa6bd"/></g>'
+ray=lambda x,y,c:f'<g class="fall {c}"><path d="M{x} {y-34}q14 8 0 17t0 17t0 17t0 17" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/><path d="M{x-9} {y+30}l9 14l9-14z" fill="#ffe27a"/></g>'
 svg=f'''<svg viewBox="20 28 580 440" role="img" aria-label="Cutaway drawing of a gallium nitride transistor: source and drain contacts, a sensing layer between them, and an electron channel under the aluminium gallium nitride barrier">
-<ellipse cx="315" cy="452" rx="280" ry="14" fill="#d9a800" opacity=".55"/>
-{slab(384,446,"#8d8a80","#6b685f")}{slab(290,384,"#4a22d4","#3414a0")}{slab(250,290,"#a48bff","#8467ea")}
-{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#c9bbff")}
+<ellipse cx="315" cy="452" rx="280" ry="14" fill="#061230" opacity=".55"/>
+{slab(384,446,"#8d8a80","#6b685f")}{slab(290,384,"#2468d8","#174a9f")}{slab(250,290,"#8cc4ff","#5c9be0")}
+{poly([P(40,0),P(500,0),P(500,1),P(40,1)],"#c9e4ff")}
 <path d="M44 294H500L580 244" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round" class="flow"/>
 <g fill="#17150d"><text x="58" y="277">AlGaN barrier</text></g><g fill="#fff"><text x="58" y="332">Electron channel</text><text x="58" y="367">Gallium nitride</text><text x="58" y="422">Substrate</text></g>
 {block(58,152,36,"#c98a12","#f1b93a","#9c6806")}{film("h2","#a9adb5","#e3e6ea","#7f848d","Palladium")}{film("co2","#7cc3bd","#c4ece8","#57a09a","Boron nitride")}{film("ray","#e58fae","#f9cbdb","#c66c8d","BST film")}{block(388,482,36,"#c98a12","#f1b93a","#9c6806")}
@@ -66,7 +66,7 @@ def newslist(L):
 top=max(v for _,v in SCHOLAR["years"])
 chart='<ul class="years">'+"".join(f'<li><b>{v}</b><i style="height:{v/top*180:.0f}px"></i><span>{y}</span></li>' for y,v in SCHOLAR["years"])+'</ul>'
 scholar=f'''<section class="band" id="citations"><div class="wrap"><h2>Citations are growing each year</h2><div class="work cite"><div>{stat([(SCHOLAR["citations"],"citations"),(SCHOLAR["h"],"h-index"),(SCHOLAR["i10"],"i10-index")])}
-<p class="intro">Figures from my <a href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar profile</a>, read on {SCHOLAR["read"]}. The profile always has the latest count.</p></div>
+<p class="intro">Figures from my <a href="https://scholar.google.com/citations?user=B01Kh2AAAAAJ">Google Scholar profile</a>, read on {SCHOLAR["read"]}.</p></div>
 <figure class="bars"><h3>Citations per year</h3>{chart}<p class="src">2026 counts citations up to {SCHOLAR["read"]}.</p></figure></div></div></section>'''
 NAV=[("research","Research"),("publications","Publications"),("updates","Updates"),("teaching","Teaching"),("experience","Experience")]
 def page(name,title,desc,main):
@@ -76,7 +76,7 @@ def page(name,title,desc,main):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffce1f'/%3E%3Cpath d='M4 18h24v9H4z' fill='%234a22d4'/%3E%3Cpath d='M5 11h7v7H5zM20 11h7v7h-7z' fill='%2317150d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312357f'/%3E%3Cpath d='M4 18h24v9H4z' fill='%237cc7ff'/%3E%3Cpath d='M5 11h7v7H5zM20 11h7v7h-7z' fill='%23f1b93a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
